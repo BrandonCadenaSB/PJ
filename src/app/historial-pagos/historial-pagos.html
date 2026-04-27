@@ -38,12 +38,19 @@
     </div>
   </div>
 
+  <!-- Indicador de carga -->
+  @if (loading()) {
+    <div class="historial-pagos__loading" aria-live="polite">
+      <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+      Cargando historial de pagos...
+    </div>
+  }
+
   <!-- Tabla de historial de pagos -->
   <p-table
     [value]="pagos()"
     [tableStyle]="{ 'min-width': '60rem' }"
-    styleClass="p-datatable-striped"
-    class="historial-pagos__tabla"
+    class="historial-pagos__tabla p-datatable-striped"
     aria-label="Tabla de historial de pagos"
   >
     <ng-template #header>
@@ -82,7 +89,9 @@
     <ng-template #emptymessage>
       <tr>
         <td colspan="7" class="historial-pagos__vacio">
-          No se encontraron pagos. Ingrese una referencia para buscar.
+          @if (!loading()) {
+            No se encontraron pagos.
+          }
         </td>
       </tr>
     </ng-template>

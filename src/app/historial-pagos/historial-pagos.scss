@@ -89,6 +89,21 @@
     color: var(--color-text-secondary, #757575);
     padding: var(--spacing-xl, 32px) 0;
   }
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm, 8px);
+    padding: var(--spacing-lg, 24px);
+    color: var(--color-text-secondary, #757575);
+    font-size: 14px;
+
+    i {
+      font-size: 1.25rem;
+      color: var(--color-primary, #1b7d3a);
+    }
+  }
 }
 
 /* Responsive: scroll horizontal en tabla bajo 1024px */

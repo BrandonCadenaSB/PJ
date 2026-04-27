@@ -41,13 +41,19 @@ import type { Finanseguro } from '../core/models/finanseguro.model';
 export class Cartera {
   private readonly apiService = inject(ApiService);
 
+  /**
+   * Flag para usar data mock mientras el backend no está disponible.
+   * Cambiar a `false` cuando el backend vuelva a estar arriba.
+   */
+  private readonly useMock = true;
+
   /** Lista de pólizas cargadas desde la API. */
   protected readonly polizas = signal<Poliza[]>([]);
 
   /** Lista de finanseguros cargados desde la API. */
   protected readonly finanseguros = signal<Finanseguro[]>([]);
 
-  /** Pólizas seleccionadas para pago (gestionado en tarea 13.3). */
+  /** Pólizas seleccionadas para pago. */
   protected readonly selectedPolizas = signal<Poliza[]>([]);
 
   /** Tab activo: 'polizas' o 'finanseguros'. */
@@ -95,8 +101,7 @@ export class Cartera {
 
   /**
    * Maneja el cambio de tab. Actualiza el tab activo y recarga datos.
-   *
-   * @param tabValue - Valor del tab seleccionado ('polizas' o 'finanseguros').
+   * @param tabValue Valor del tab seleccionado ('polizas' o 'finanseguros').
    */
   protected onTabChange(tabValue: string | number | undefined): void {
     if (tabValue == null) {
@@ -109,28 +114,46 @@ export class Cartera {
 
   /**
    * Maneja la búsqueda desde FiltroBarra.
-   * Almacena los filtros y recarga datos con los filtros aplicados.
-   *
-   * @param filters - Valores de filtro emitidos por FiltroBarra.
+   * @param filters Valores de filtro emitidos por FiltroBarra.
    */
   protected onBuscar(filters: FiltroBarraValues): void {
     this.currentFilters.set(filters);
     this.loadData();
   }
 
-  /**
-   * Restablece los filtros a valores por defecto y recarga datos sin filtros.
-   */
+  /** Restablece los filtros a valores por defecto y recarga datos sin filtros. */
   protected onLimpiar(): void {
     this.currentFilters.set({ texto: '', categoria: null, fecha: null });
     this.loadData();
   }
 
   /**
-   * Carga datos desde la API según el tab activo y los filtros aplicados.
-   * Consume el endpoint correspondiente a pólizas o finanseguros.
+   * Carga datos según el tab activo.
+   * Si useMock es true, carga data mock local.
+   * Si useMock es false, consulta el endpoint real del backend.
    */
   private loadData(): void {
+    if (this.useMock) {
+      this.loadMockData();
+      return;
+    }
+
+    this.loadFromBackend();
+  }
+
+  /** Carga data mock local para desarrollo sin backend. */
+  private loadMockData(): void {
+    const tab = this.activeTab();
+
+    if (tab === 'polizas') {
+      this.polizas.set(MOCK_POLIZAS);
+    } else {
+      this.finanseguros.set(MOCK_FINANSEGUROS);
+    }
+  }
+
+  /** Carga datos desde el endpoint real del backend. */
+  private loadFromBackend(): void {
     const tab = this.activeTab();
 
     if (tab === 'polizas') {
@@ -184,3 +207,27 @@ export class Cartera {
     // Placeholder: el flujo de pago se implementará en una tarea futura.
   }
 }
+
+// =============================================================================
+// Data mock para desarrollo sin backend
+// Cambiar useMock a false cuando el backend esté disponible
+// =============================================================================
+
+const MOCK_POLIZAS: Poliza[] = [
+  { id: '1', categoria: 'Autos', polizaPrincipal: '15678934097', poliza: '09865323456', documentoAsegurado: '1032678543', consecutivo: '23456789', inicioVigencia: '12/03/2023', valor: 450000 },
+  { id: '2', categoria: 'Vida', polizaPrincipal: '15678934097', poliza: '09865323456', documentoAsegurado: '1031678543', consecutivo: '23456789', inicioVigencia: '14/03/2023', valor: 450000 },
+  { id: '3', categoria: 'Salud', polizaPrincipal: '15678934097', poliza: '09865323456', documentoAsegurado: '1031678543', consecutivo: '23456789', inicioVigencia: '14/03/2023', valor: 450000 },
+  { id: '4', categoria: 'Autos', polizaPrincipal: '15678934097', poliza: '09865323456', documentoAsegurado: '1031678543', consecutivo: '23456789', inicioVigencia: '14/03/2023', valor: 450000 },
+  { id: '5', categoria: 'Vida', polizaPrincipal: '15678934097', poliza: '09865323456', documentoAsegurado: '1031678543', consecutivo: '23456789', inicioVigencia: '14/03/2023', valor: 450000 },
+  { id: '6', categoria: 'Generales', polizaPrincipal: '22345678901', poliza: '11223344556', documentoAsegurado: '1098765432', consecutivo: '34567890', inicioVigencia: '01/06/2023', valor: 1250000 },
+  { id: '7', categoria: 'Autos', polizaPrincipal: '33456789012', poliza: '22334455667', documentoAsegurado: '1076543210', consecutivo: '45678901', inicioVigencia: '15/08/2023', valor: 780000 },
+  { id: '8', categoria: 'Salud', polizaPrincipal: '44567890123', poliza: '33445566778', documentoAsegurado: '1054321098', consecutivo: '56789012', inicioVigencia: '20/11/2023', valor: 2100000 },
+];
+
+const MOCK_FINANSEGUROS: Finanseguro[] = [
+  { id: '1', numeroCredito: '123456789012', ramo: 'Vida', fechaVencimiento: '2025-12-31', valor: 2000000, estado: 'vigente', cuentaReceptora: '9876543210' },
+  { id: '2', numeroCredito: '998877665544', ramo: 'Generales', fechaVencimiento: '2025-06-15', valor: 750000, estado: 'vencida', cuentaReceptora: '1122334455' },
+  { id: '3', numeroCredito: '556677889900', ramo: 'Autos', fechaVencimiento: '2026-02-28', valor: 1350000, estado: 'vigente', cuentaReceptora: '6677889900' },
+  { id: '4', numeroCredito: '112233445566', ramo: 'Vida', fechaVencimiento: '2025-10-15', valor: 4200000, estado: 'vigente', cuentaReceptora: '3344556677' },
+  { id: '5', numeroCredito: '778899001122', ramo: 'Salud', fechaVencimiento: '2025-07-20', valor: 890000, estado: 'vencida', cuentaReceptora: '5566778899' },
+];

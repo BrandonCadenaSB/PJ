@@ -26,10 +26,10 @@
     </a>
   </div>
 
-  <!-- Tabla PrimeNG con ordenamiento, filtros y selección -->
+  <!-- Tabla PrimeNG con columnas según Figma -->
   <p-table
     [value]="polizas()"
-    [tableStyle]="{ 'min-width': '60rem' }"
+    [tableStyle]="{ 'min-width': '70rem' }"
     [scrollable]="true"
     scrollDirection="horizontal"
     dataKey="id"
@@ -40,62 +40,28 @@
         <th class="cartera-table__th-checkbox" aria-label="Selección">
           <span class="sr-only">Seleccionar</span>
         </th>
-        <th pSortableColumn="numeroPoliza" data-testid="th-numero-poliza">
-          Número póliza
-          <p-sortIcon field="numeroPoliza" />
+        <th data-testid="th-categoria">
+          Categoría
         </th>
-        <th pSortableColumn="ramo" data-testid="th-ramo">
-          Ramo
-          <p-sortIcon field="ramo" />
+        <th data-testid="th-poliza-principal">
+          Póliza principal
         </th>
-        <th pSortableColumn="fechaVencimiento" data-testid="th-fecha">
-          Fecha vencimiento
-          <p-sortIcon field="fechaVencimiento" />
+        <th pSortableColumn="poliza" data-testid="th-poliza">
+          Póliza
+          <p-sortIcon field="poliza" />
         </th>
-        <th pSortableColumn="valor" data-testid="th-valor">
+        <th pSortableColumn="documentoAsegurado" data-testid="th-documento">
+          Documento del asegurado
+          <p-sortIcon field="documentoAsegurado" />
+        </th>
+        <th data-testid="th-consecutivo">
+          Consecutivo
+        </th>
+        <th data-testid="th-inicio-vigencia">
+          Inicio de vigencia
+        </th>
+        <th data-testid="th-valor">
           Valor
-          <p-sortIcon field="valor" />
-        </th>
-        <th pSortableColumn="estado" data-testid="th-estado">
-          Estado
-          <p-sortIcon field="estado" />
-        </th>
-      </tr>
-      <!-- Fila de filtros en cabecera -->
-      <tr>
-        <th></th>
-        <th>
-          <p-columnFilter
-            type="text"
-            field="numeroPoliza"
-            placeholder="Filtrar póliza"
-            ariaLabel="Filtrar por número de póliza"
-          />
-        </th>
-        <th>
-          <p-columnFilter
-            type="text"
-            field="ramo"
-            placeholder="Filtrar ramo"
-            ariaLabel="Filtrar por ramo"
-          />
-        </th>
-        <th>
-          <p-columnFilter
-            type="text"
-            field="fechaVencimiento"
-            placeholder="Filtrar fecha"
-            ariaLabel="Filtrar por fecha de vencimiento"
-          />
-        </th>
-        <th></th>
-        <th>
-          <p-columnFilter
-            type="text"
-            field="estado"
-            placeholder="Filtrar estado"
-            ariaLabel="Filtrar por estado"
-          />
         </th>
       </tr>
     </ng-template>
@@ -108,40 +74,32 @@
             [ngModel]="isSelected(poliza)"
             (ngModelChange)="onRowSelect(poliza, $event)"
             [inputId]="'chk-' + poliza.id"
-            [ariaLabel]="'Seleccionar póliza ' + poliza.numeroPoliza"
+            [ariaLabel]="'Seleccionar póliza ' + poliza.polizaPrincipal"
             data-testid="row-checkbox"
           />
         </td>
+        <td>{{ poliza.categoria }}</td>
         <td>
           <a
             class="cartera-table__poliza-link"
-            [attr.href]="'#'"
-            [attr.aria-label]="'Ver detalle póliza ' + poliza.numeroPoliza"
+            href="javascript:void(0)"
+            [attr.aria-label]="'Ver detalle póliza ' + poliza.polizaPrincipal"
             data-testid="poliza-link"
           >
-            {{ poliza.numeroPoliza }}
+            {{ poliza.polizaPrincipal }}
           </a>
         </td>
-        <td>{{ poliza.ramo }}</td>
-        <td>{{ poliza.fechaVencimiento }}</td>
+        <td>{{ poliza.poliza }}</td>
+        <td>{{ poliza.documentoAsegurado }}</td>
+        <td>{{ poliza.consecutivo }}</td>
+        <td>{{ poliza.inicioVigencia }}</td>
         <td>{{ poliza.valor | currencyCop }}</td>
-        <td>
-          <span
-            class="cartera-table__estado"
-            [class.cartera-table__estado--vigente]="poliza.estado === 'vigente'"
-            [class.cartera-table__estado--vencida]="poliza.estado === 'vencida'"
-            [class.cartera-table__estado--cancelada]="poliza.estado === 'cancelada'"
-            data-testid="estado-badge"
-          >
-            {{ estadoLabelMap[poliza.estado] }}
-          </span>
-        </td>
       </tr>
     </ng-template>
 
     <ng-template #emptymessage>
       <tr>
-        <td colspan="6" class="cartera-table__vacio" data-testid="empty-message">
+        <td colspan="8" class="cartera-table__vacio" data-testid="empty-message">
           No se encontraron pólizas.
         </td>
       </tr>

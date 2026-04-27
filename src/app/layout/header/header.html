@@ -10,8 +10,8 @@
   <div class="header__profile">
     @if (user(); as currentUser) {
       <p-avatar
-        [image]="currentUser.avatarUrl ?? ''"
-        [label]="currentUser.avatarUrl ? '' : currentUser.nombre.charAt(0)"
+        [image]="currentUser?.avatarUrl ?? ''"
+        [label]="currentUser?.avatarUrl ? '' : currentUser?.nombre?.charAt(0)"
         shape="circle"
         size="normal"
         class="header__avatar"

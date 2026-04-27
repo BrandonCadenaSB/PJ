@@ -60,26 +60,14 @@ export class CarteraTable {
 
   /** Definiciones de columna para la tabla y el serializador CSV. */
   protected readonly columns: ColumnDef[] = [
-    { field: 'numeroPoliza', header: 'Número póliza', sortable: true, filterable: true },
-    { field: 'ramo', header: 'Ramo', sortable: true, filterable: true },
-    { field: 'fechaVencimiento', header: 'Fecha vencimiento', sortable: true, filterable: true },
-    { field: 'valor', header: 'Valor', sortable: true, filterable: false, pipe: 'currencyCop' },
-    { field: 'estado', header: 'Estado', sortable: true, filterable: true },
+    { field: 'categoria', header: 'Categoría', sortable: false, filterable: false },
+    { field: 'polizaPrincipal', header: 'Póliza principal', sortable: false, filterable: false },
+    { field: 'poliza', header: 'Póliza', sortable: true, filterable: false },
+    { field: 'documentoAsegurado', header: 'Documento del asegurado', sortable: true, filterable: false },
+    { field: 'consecutivo', header: 'Consecutivo', sortable: false, filterable: false },
+    { field: 'inicioVigencia', header: 'Inicio de vigencia', sortable: false, filterable: false },
+    { field: 'valor', header: 'Valor', sortable: false, filterable: false, pipe: 'currencyCop' },
   ];
-
-  /** Mapa de severidad para estados de póliza. */
-  protected readonly estadoSeverityMap: Record<string, string> = {
-    vigente: 'success',
-    vencida: 'warn',
-    cancelada: 'danger',
-  };
-
-  /** Mapa de labels para estados de póliza. */
-  protected readonly estadoLabelMap: Record<string, string> = {
-    vigente: 'Vigente',
-    vencida: 'Vencida',
-    cancelada: 'Cancelada',
-  };
 
   /** Indica si todas las pólizas visibles están seleccionadas. */
   protected readonly allSelected = computed(() => {

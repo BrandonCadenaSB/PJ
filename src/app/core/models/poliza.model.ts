@@ -1,19 +1,25 @@
 /**
  * Representa una póliza en la cartera del usuario.
- * Corresponde a un producto de seguro vigente, vencido o cancelado
- * asociado a la empresa del usuario autenticado.
+ * Campos alineados con el diseño Figma de la tabla de cartera.
+ *
+ * Columnas Figma: Categoría | Póliza principal | Póliza ↕ |
+ * Documento del asegurado ↕ | Consecutivo | Inicio de vigencia | Valor
  */
 export interface Poliza {
   /** Identificador único de la póliza. */
   id: string;
-  /** Número de póliza visible en la tabla de cartera. */
-  numeroPoliza: string;
-  /** Ramo o línea de seguro (e.g., "Vida", "Generales"). */
-  ramo: string;
-  /** Fecha de vencimiento en formato ISO 8601. */
-  fechaVencimiento: string;
+  /** Categoría o ramo del seguro (e.g., "Autos", "Vida", "Salud"). */
+  categoria: string;
+  /** Número de póliza principal (se muestra como link verde). */
+  polizaPrincipal: string;
+  /** Número de póliza secundario / certificado. */
+  poliza: string;
+  /** Documento de identidad del asegurado. */
+  documentoAsegurado: string;
+  /** Número consecutivo de la póliza. */
+  consecutivo: string;
+  /** Fecha de inicio de vigencia (formato dd/MM/yyyy). */
+  inicioVigencia: string;
   /** Valor monetario de la póliza en pesos colombianos. */
   valor: number;
-  /** Estado actual de la póliza. */
-  estado: 'vigente' | 'vencida' | 'cancelada';
 }
