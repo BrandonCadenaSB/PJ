@@ -7,6 +7,16 @@ import { User } from '../models/user.model';
 /** Clave de localStorage para persistir la sesión mock. */
 const STORAGE_KEY = 'sb_portal_user';
 
+/** Clave de localStorage para el token de acceso mock. */
+const TOKEN_KEY = 'sb_portal_token';
+
+/**
+ * Token de acceso hardcodeado para pruebas con servicios del backend.
+ * TEMPORAL: Reemplazar por el token real obtenido del flujo OAuth.
+ * Pegar aquí el token JWT válido para probar los endpoints.
+ */
+const MOCK_ACCESS_TOKEN = '';
+
 /**
  * Servicio de autenticación mock para fase inicial.
  * Simula login exitoso sin integración real con backend.
@@ -62,6 +72,7 @@ export class AuthService {
       delay(800),
       tap(() => {
         this.setSession(mockUser);
+        this.saveTokenToStorage(MOCK_ACCESS_TOKEN);
       }),
     );
   }
@@ -74,6 +85,7 @@ export class AuthService {
     this.isAuthenticatedSignal.set(false);
     this.userSignal.set(null);
     this.removeFromStorage();
+    this.removeTokenFromStorage();
   }
 
   /**
@@ -97,13 +109,19 @@ export class AuthService {
 
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (stored && token) {
         const user: User = JSON.parse(stored);
         this.userSignal.set(user);
         this.isAuthenticatedSignal.set(true);
+      } else {
+        // Si falta alguno de los dos, limpiar todo
+        this.removeFromStorage();
+        this.removeTokenFromStorage();
       }
     } catch {
       this.removeFromStorage();
+      this.removeTokenFromStorage();
     }
   }
 
@@ -135,6 +153,54 @@ export class AuthService {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
       // localStorage no disponible — silenciar
+    }
+  }
+
+  /**
+   * Persiste el token de acceso en localStorage.
+   * @param token Token de acceso a guardar.
+   */
+  private saveTokenToStorage(token: string): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    try {
+      localStorage.setItem(TOKEN_KEY, token);
+    } catch {
+      // localStorage lleno o no disponible — silenciar
+    }
+  }
+
+  /**
+   * Remueve el token de acceso de localStorage.
+   */
+  private removeTokenFromStorage(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      // localStorage no disponible — silenciar
+    }
+  }
+
+  /**
+   * Obtiene el token de acceso desde localStorage.
+   * Usado por el auth interceptor para adjuntar el header Authorization.
+   * @returns Token de acceso o null si no existe.
+   */
+  getToken(): string | null {
+    if (!isPlatformBrowser(this.platformId)) {
+      return null;
+    }
+
+    try {
+      return localStorage.getItem(TOKEN_KEY);
+    } catch {
+      return null;
     }
   }
 }

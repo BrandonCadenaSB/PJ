@@ -9,7 +9,7 @@ import { Environment } from './environment';
  */
 export const environment: Environment = {
   production: false,
-  apiBaseUrl: 'http://localhost:3000/persona-juridica',
+  apiBaseUrl: 'https://60el68f9g9.execute-api.us-east-1.amazonaws.com/dev/api/v1/commercialManagement',
   tenantId: 'dev-tenant-001',
   recaptchaSiteKey: '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI',
   features: {

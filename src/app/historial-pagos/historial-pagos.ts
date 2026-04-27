@@ -58,7 +58,7 @@ export class HistorialPagos implements OnInit {
    * Flag para usar data mock mientras el backend no está disponible.
    * Cambiar a `false` cuando el backend vuelva a estar arriba.
    */
-  private readonly useMock = true;
+  private readonly useMock = false;
 
   /** Registros de pagos mostrados en la tabla. */
   protected readonly pagos = signal<Pago[]>([]);
