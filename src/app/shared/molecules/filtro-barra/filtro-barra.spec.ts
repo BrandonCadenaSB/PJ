@@ -31,7 +31,7 @@ class TestHostComponent {
     { label: 'Auto', value: 'auto' },
     { label: 'Hogar', value: 'hogar' },
   ]);
-  readonly onBuscar = vi.fn<[FiltroBarraValues], void>();
+  readonly onBuscar = vi.fn<(values: FiltroBarraValues) => void>();
   readonly onLimpiar = vi.fn();
 }
 

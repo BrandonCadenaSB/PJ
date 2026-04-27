@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component, signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import { Sidebar } from './sidebar';
 
 /**
@@ -31,8 +31,19 @@ class TestHostComponent {
 describe('Sidebar', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let host: TestHostComponent;
+  let matchMediaSpy: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
+    matchMediaSpy = vi.fn().mockReturnValue({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    });
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: matchMediaSpy,
+    });
+
     await TestBed.configureTestingModule({
       imports: [TestHostComponent],
       providers: [

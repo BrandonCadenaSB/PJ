@@ -1,4 +1,5 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, PLATFORM_ID, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { MenuItem } from '../../core/models/menu-item.model';
@@ -27,6 +28,7 @@ import { MenuItem } from '../../core/models/menu-item.model';
 })
 export class Sidebar {
   private readonly document = inject(DOCUMENT);
+  private readonly platformId = inject(PLATFORM_ID);
 
   /** Indica si el sidebar está colapsado. */
   readonly collapsed = input(false);
@@ -70,8 +72,13 @@ export class Sidebar {
   /**
    * Configura un listener de media query para colapsar
    * automáticamente el sidebar en pantallas < 1024px.
+   * Solo se ejecuta en el navegador (no en SSR).
    */
   private setupResponsiveListener(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     const window = this.document.defaultView;
     if (!window) {
       return;

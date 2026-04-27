@@ -35,6 +35,8 @@
   justify-content: center;
   width: 60%;
   background-color: var(--color-primary-dark);
+  background-image: url('/assets/img/bg-login.svg');
+  background-size: cover;
   overflow: hidden;
 }
 
@@ -49,7 +51,7 @@
 }
 
 .branding-logo {
-  width: 120px;
+  width: 450px;
   height: auto;
   margin-bottom: var(--spacing-lg);
 }

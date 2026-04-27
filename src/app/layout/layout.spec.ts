@@ -1,8 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component, input, output } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Layout } from './layout';
+import { Header } from './header/header';
+import { Sidebar } from './sidebar/sidebar';
+import { Footer } from './footer/footer';
 
 /**
  * Unit tests para Layout.
@@ -49,7 +52,7 @@ describe('Layout', () => {
       imports: [Layout],
     })
       .overrideComponent(Layout, {
-        remove: { imports: [] },
+        remove: { imports: [Header, Sidebar, Footer] },
         add: { imports: [MockHeader, MockSidebar, MockFooter, RouterOutlet] },
       })
       .compileComponents();

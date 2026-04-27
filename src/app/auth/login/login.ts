@@ -50,18 +50,17 @@ export class Login {
       this.loginForm.controls.email.markAsTouched();
       return;
     }
-    this.router.navigate(['/dashboard']);
 
-    // this.isSubmitting = true;
-    // const email = this.loginForm.controls.email.value ?? '';
+    this.isSubmitting = true;
+    const email = this.loginForm.controls.email.value ?? '';
 
-    // this.authService.login(email).subscribe({
-    //   next: () => {
-    //     this.router.navigate(['/dashboard']);
-    //   },
-    //   complete: () => {
-    //     this.isSubmitting = false;
-    //   },
-    // });
+    this.authService.login(email).subscribe({
+      next: () => {
+        this.router.navigate(['/dashboard']);
+      },
+      complete: () => {
+        this.isSubmitting = false;
+      },
+    });
   }
 }

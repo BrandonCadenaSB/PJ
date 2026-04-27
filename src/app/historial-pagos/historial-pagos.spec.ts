@@ -281,7 +281,7 @@ describe('HistorialPagos', () => {
       `${MOCK_ENVIRONMENT.apiBaseUrl}/historial-pagos/1/comprobante`,
     );
     expect(req.request.method).toBe('GET');
-    req.flush(new Blob(['pdf-content'], { type: 'application/pdf' }));
+    req.flush('pdf-content');
   });
 
   // --- Empty state ---

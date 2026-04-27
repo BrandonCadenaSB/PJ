@@ -10,13 +10,13 @@ describe('loadingInterceptor', () => {
   let httpTesting: HttpTestingController;
   let loadingService: LoadingService;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       providers: [
         provideHttpClient(withInterceptors([loadingInterceptor])),
         provideHttpClientTesting(),
       ],
-    });
+    }).compileComponents();
 
     http = TestBed.inject(HttpClient);
     httpTesting = TestBed.inject(HttpTestingController);

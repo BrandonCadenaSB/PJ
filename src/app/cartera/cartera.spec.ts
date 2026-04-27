@@ -6,6 +6,36 @@ import { Cartera } from './cartera';
 import { ENVIRONMENT } from '../environments/environment';
 
 /**
+ * Polyfill de ResizeObserver para jsdom (requerido por PrimeNG TabList).
+ */
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class ResizeObserver {
+    observe(): void {}
+    unobserve(): void {}
+    disconnect(): void {}
+  } as unknown as typeof globalThis.ResizeObserver;
+}
+
+/**
+ * Polyfill de matchMedia para jsdom (requerido por PrimeNG).
+ */
+if (typeof window.matchMedia === 'undefined') {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  });
+}
+
+/**
  * Unit tests para el componente Cartera (vista principal).
  *
  * Verifica el encabezado con totales, integración de FiltroBarra,

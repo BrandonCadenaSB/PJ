@@ -66,7 +66,7 @@ describe('Header', () => {
     // Then
     expect(logoImg).toBeTruthy();
     expect(logoImg.getAttribute('alt')).toBe('Logo Seguros Bolívar');
-    expect(logoImg.getAttribute('src')).toBe('assets/logo-seguros-bolivar.svg');
+    expect(logoImg.getAttribute('src')).toBe('assets/img/logo-bolivar.svg');
   });
 
   // --- Avatar y nombre de usuario ---

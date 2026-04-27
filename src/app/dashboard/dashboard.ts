@@ -53,25 +53,18 @@ export class Dashboard {
   protected readonly promoCards = signal<PromoCard[]>([
     {
       id: 'promo-1',
-      imagenUrl: 'assets/images/promo-seguros.jpg',
+      imagenUrl: 'assets/img/dashboard1.jpg',
       titulo: 'Protege tu empresa',
       descripcion: 'Conoce nuestros planes de seguros empresariales con cobertura integral.',
       linkUrl: '/promociones/seguros-empresariales',
     },
     {
       id: 'promo-2',
-      imagenUrl: 'assets/images/promo-ahorro.jpg',
+      imagenUrl: 'assets/img/dashboard2.jpg',
       titulo: 'Ahorra con nosotros',
       descripcion: 'Descubre las opciones de ahorro e inversión para tu empresa.',
       linkUrl: '/promociones/ahorro-empresarial',
-    },
-    {
-      id: 'promo-3',
-      imagenUrl: 'assets/images/promo-digital.jpg',
-      titulo: 'Gestión digital',
-      descripcion: 'Administra tus pólizas y pagos desde cualquier lugar.',
-      linkUrl: '/promociones/gestion-digital',
-    },
+    }
   ]);
 
   /** Opciones responsive del carrusel PrimeNG. */
