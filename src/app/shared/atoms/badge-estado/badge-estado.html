@@ -1,0 +1,10 @@
+<p-tag
+  [value]="label()"
+  [severity]="severity()"
+  [rounded]="true"
+  class="badge-estado"
+  [class.badge-estado--aprobado]="estado() === 'aprobado'"
+  [class.badge-estado--rechazado]="estado() === 'rechazado'"
+  role="status"
+  [attr.aria-label]="'Estado: ' + label()"
+/>

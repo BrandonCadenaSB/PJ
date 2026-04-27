@@ -1,0 +1,132 @@
+/**
+ * Estilos del componente Cartera.
+ *
+ * Estructura: encabezado con indicadores, barra de filtros y tabs.
+ * Usa variables CSS institucionales definidas en styles.scss.
+ *
+ * Validates: Requirements 7.1, 7.5
+ */
+
+:host {
+  display: block;
+}
+
+.cartera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__indicators {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+  }
+
+  &__indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 14px;
+    color: var(--color-text-primary);
+  }
+
+  &__indicator-icon {
+    font-size: 18px;
+
+    &--check {
+      color: var(--color-success);
+    }
+
+    &--peso {
+      color: var(--color-success);
+    }
+  }
+
+  &__indicator-label {
+    color: var(--color-text-secondary);
+  }
+
+  &__indicator-value {
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  &__filters {
+    background-color: var(--color-bg-card);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+  }
+
+  &__tabs {
+    background-color: var(--color-bg-card);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+  }
+
+  &__tab-content {
+    padding: var(--spacing-md) 0;
+  }
+
+  &__pay-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--spacing-md);
+    background-color: var(--color-bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+  }
+}
+
+/* ============================================================
+   Tab activo: borde inferior amarillo, texto negrita
+   Validates: Requirement 7.5
+   ============================================================ */
+
+:host ::ng-deep {
+  .p-tab-active {
+    font-weight: 700;
+  }
+
+  .p-tablist-active-bar {
+    background-color: var(--color-accent) !important;
+    height: 3px;
+  }
+}
+
+/* ============================================================
+   Responsive < 1024px
+   Validates: Requirements 8.8, 13.1
+   ============================================================ */
+@media (max-width: 1023px) {
+  .cartera {
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__indicators {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+    }
+
+    &__tab-content {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}

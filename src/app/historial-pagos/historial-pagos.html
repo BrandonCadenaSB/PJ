@@ -1,0 +1,90 @@
+<section class="historial-pagos">
+  <!-- Breadcrumb: Home > Historial de pagos -->
+  <p-breadcrumb
+    [model]="breadcrumbItems()"
+    [home]="breadcrumbHome"
+    class="historial-pagos__breadcrumb"
+  />
+
+  <!-- Encabezado con título e ícono -->
+  <header class="historial-pagos__header">
+    <i class="pi pi-clock historial-pagos__header-icon" aria-hidden="true"></i>
+    <h1 class="historial-pagos__titulo">Historial de pagos</h1>
+  </header>
+
+  <!-- Campo de búsqueda por referencia -->
+  <div class="historial-pagos__busqueda">
+    <label for="buscar-referencia" class="text-label">Buscar por referencia</label>
+    <div class="historial-pagos__busqueda-campo">
+      <input
+        pInputText
+        id="buscar-referencia"
+        [(ngModel)]="searchRef"
+        placeholder="Ingrese referencia de pago"
+        class="historial-pagos__input"
+        (keydown.enter)="buscarPorReferencia()"
+        aria-describedby="buscar-referencia-hint"
+      />
+      <span id="buscar-referencia-hint" class="sr-only">Ingrese la referencia y presione Enter o el botón Buscar</span>
+      <button
+        type="button"
+        class="btn-primary historial-pagos__btn-buscar"
+        (click)="buscarPorReferencia()"
+        aria-label="Buscar pagos por referencia"
+      >
+        <i class="pi pi-search" aria-hidden="true"></i>
+        Buscar
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla de historial de pagos -->
+  <p-table
+    [value]="pagos()"
+    [tableStyle]="{ 'min-width': '60rem' }"
+    styleClass="p-datatable-striped"
+    class="historial-pagos__tabla"
+    aria-label="Tabla de historial de pagos"
+  >
+    <ng-template #header>
+      <tr>
+        <th>Fecha</th>
+        <th>Referencia</th>
+        <th>Autorización CUS</th>
+        <th>Método de pago</th>
+        <th>Valor</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-pago>
+      <tr>
+        <td>{{ pago.fecha }}</td>
+        <td>{{ pago.referencia }}</td>
+        <td>{{ pago.autorizacionCus }}</td>
+        <td>{{ pago.metodoPago }}</td>
+        <td>{{ pago.valor | currencyCop }}</td>
+        <td>
+          <app-badge-estado [estado]="pago.estado" />
+        </td>
+        <td>
+          <button
+            type="button"
+            class="btn-link historial-pagos__btn-descarga"
+            (click)="descargarComprobante(pago)"
+            [attr.aria-label]="'Descargar comprobante de pago ' + pago.referencia"
+          >
+            <i class="pi pi-download" aria-hidden="true"></i>
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="7" class="historial-pagos__vacio">
+          No se encontraron pagos. Ingrese una referencia para buscar.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</section>

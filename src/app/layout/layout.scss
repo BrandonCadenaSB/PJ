@@ -1,0 +1,37 @@
+/**
+ * Estilos del componente Layout contenedor.
+ *
+ * Estructura: header fijo arriba, sidebar a la izquierda,
+ * contenido dinámico al centro-derecha, footer abajo.
+ * Padding 24px–32px en el área de contenido, fondo #F5F5F5.
+ *
+ * Validates: Requirements 5.1, 5.7
+ */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout__body {
+  display: flex;
+  flex: 1;
+}
+
+.layout__content {
+  flex: 1;
+  padding: var(--spacing-lg, 24px) var(--spacing-xl, 32px);
+  background-color: #f5f5f5;
+  overflow-y: auto;
+}
+
+@media (max-width: 1023px) {
+  .layout__content {
+    padding: var(--spacing-lg, 24px);
+  }
+}

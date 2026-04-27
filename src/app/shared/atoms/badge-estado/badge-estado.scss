@@ -1,0 +1,30 @@
+/**
+ * Estilos del componente BadgeEstado.
+ * Sobreescribe el border-radius de PrimeNG Tag a 16px
+ * y aplica colores institucionales según el estado.
+ *
+ * Valida: Requerimiento 9.6
+ */
+
+:host {
+  display: inline-flex;
+}
+
+.badge-estado {
+  ::ng-deep .p-tag {
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+  }
+
+  &--aprobado ::ng-deep .p-tag {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+  }
+
+  &--rechazado ::ng-deep .p-tag {
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
+  }
+}

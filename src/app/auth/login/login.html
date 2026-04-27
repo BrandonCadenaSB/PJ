@@ -1,0 +1,95 @@
+<div class="login-container">
+  <!-- Panel izquierdo: branding institucional -->
+  <div class="login-branding" aria-hidden="true">
+    <div class="branding-content">
+      <img
+        src="assets/logo-sb-white.svg"
+        alt=""
+        class="branding-logo"
+      />
+      <h1 class="branding-title">¡Bienvenido!</h1>
+      <p class="branding-subtitle">Portal Empresas Seguros Bolívar</p>
+    </div>
+
+    <!-- Ondas SVG decorativas -->
+    <svg
+      class="branding-waves"
+      viewBox="0 0 1440 320"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        fill="rgba(255,255,255,0.08)"
+        d="M0,224L48,213.3C96,203,192,181,288,186.7C384,192,480,224,576,218.7C672,213,768,171,864,165.3C960,160,1056,192,1152,197.3C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+      />
+      <path
+        fill="rgba(255,255,255,0.05)"
+        d="M0,288L48,272C96,256,192,224,288,213.3C384,203,480,213,576,229.3C672,245,768,267,864,261.3C960,256,1056,224,1152,208C1248,192,1344,192,1392,192L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+      />
+    </svg>
+  </div>
+
+  <!-- Panel derecho: formulario de login -->
+  <div class="login-form-panel">
+    <div class="login-form-wrapper">
+      <h2 class="login-form-title">Iniciar sesión</h2>
+
+      <!-- Botón de Google -->
+      <button type="button" class="btn-google" aria-label="Iniciar sesión con Google">
+        <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Continuar con Google
+      </button>
+
+      <!-- Separador -->
+      <div class="login-separator">
+        <span class="separator-line"></span>
+        <span class="separator-text">o ingresa con tu correo electrónico</span>
+        <span class="separator-line"></span>
+      </div>
+
+      <!-- Formulario de email -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate aria-label="Formulario de inicio de sesión">
+        <div class="form-field">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="form-input"
+            placeholder="ejemplo@empresa.com"
+            autocomplete="email"
+            [attr.aria-invalid]="loginForm.controls.email.touched && loginForm.controls.email.invalid"
+            [attr.aria-describedby]="loginForm.controls.email.touched && loginForm.controls.email.invalid ? 'email-error' : null"
+          />
+          @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+            <span id="email-error" class="form-error" role="alert">
+              Ingrese un correo electrónico válido
+            </span>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="btn-primary btn-ingresar"
+          [disabled]="isSubmitting"
+        >
+          @if (isSubmitting) {
+            Ingresando...
+          } @else {
+            Ingresar
+          }
+        </button>
+      </form>
+    </div>
+
+    <!-- Widget reCAPTCHA -->
+    <div class="recaptcha-container" aria-label="Verificación reCAPTCHA">
+      <div class="g-recaptcha" [attr.data-sitekey]="recaptchaSiteKey"></div>
+    </div>
+  </div>
+</div>

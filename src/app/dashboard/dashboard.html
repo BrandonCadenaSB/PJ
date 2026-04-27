@@ -1,0 +1,56 @@
+<section class="dashboard">
+  <!-- Encabezado con nombre de empresa y NIT -->
+  <header class="dashboard__header">
+    @if (user(); as u) {
+      <h1 class="dashboard__empresa">{{ u.empresa }}</h1>
+      <p class="dashboard__nit">NIT: {{ u.nit }}</p>
+    }
+  </header>
+
+  <!-- Tarjetas de acceso rápido -->
+  <section class="dashboard__quick-access" aria-label="Accesos rápidos">
+    @for (card of quickAccessCards(); track card.ruta) {
+      <app-card-acceso
+        [titulo]="card.titulo"
+        [descripcion]="card.descripcion"
+        [icono]="card.icono"
+        [ruta]="card.ruta"
+      />
+    }
+  </section>
+
+  <!-- Sección carrusel promocional -->
+  <section class="dashboard__promo" aria-label="Impulsa tu gestión">
+    <h2 class="dashboard__promo-title">Impulsa tu gestión</h2>
+
+    <p-carousel
+      [value]="promoCards()"
+      [numVisible]="3"
+      [numScroll]="1"
+      [circular]="true"
+      [responsiveOptions]="carouselResponsiveOptions"
+      [showNavigators]="true"
+      [showIndicators]="false"
+      [prevButtonProps]="{ ariaLabel: 'Tarjeta promocional anterior' }"
+      [nextButtonProps]="{ ariaLabel: 'Siguiente tarjeta promocional' }"
+    >
+      <ng-template #item let-promo>
+        <article class="promo-card">
+          <div class="promo-card__image-wrapper">
+            <img
+              [src]="promo.imagenUrl"
+              [alt]="promo.titulo"
+              class="promo-card__image"
+              loading="lazy"
+            />
+          </div>
+          <div class="promo-card__content">
+            <h3 class="promo-card__title">{{ promo.titulo }}</h3>
+            <p class="promo-card__description">{{ promo.descripcion }}</p>
+            <a [href]="promo.linkUrl" class="promo-card__link btn-link" [attr.aria-label]="'Ver más sobre ' + promo.titulo">Ver más</a>
+          </div>
+        </article>
+      </ng-template>
+    </p-carousel>
+  </section>
+</section>

@@ -1,0 +1,270 @@
+/**
+ * Estilos del componente Login.
+ *
+ * Layout dividido: panel izquierdo (60%) verde oscuro con ondas SVG,
+ * panel derecho (40%) blanco con formulario.
+ * Responsive < 1024px: stack vertical.
+ *
+ * Valida: Requerimientos 4.1, 4.2, 4.3, 4.7
+ */
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100vh;
+}
+
+/* ============================================================
+   Container principal — split layout
+   ============================================================ */
+.login-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   Panel izquierdo — Branding institucional (60%)
+   ============================================================ */
+.login-branding {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  background-color: var(--color-primary-dark);
+  overflow: hidden;
+}
+
+.branding-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.branding-logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: var(--spacing-lg);
+}
+
+.branding-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.2;
+}
+
+.branding-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+}
+
+.branding-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+}
+
+/* ============================================================
+   Panel derecho — Formulario de login (40%)
+   ============================================================ */
+.login-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+  background-color: var(--color-bg-card);
+  padding: var(--spacing-xl);
+  position: relative;
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-form-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+/* ============================================================
+   Botón de Google
+   ============================================================ */
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 12px var(--spacing-md);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    background-color: #f8f8f8;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.google-icon {
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Separador
+   ============================================================ */
+.login-separator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+.separator-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.separator-text {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Formulario de email
+   ============================================================ */
+.form-field {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(27, 125, 58, 0.15);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error);
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.15);
+    }
+  }
+}
+
+.form-error {
+  display: block;
+  font-size: 12px;
+  color: var(--color-error);
+  margin-top: var(--spacing-xs);
+}
+
+/* ============================================================
+   Botón Ingresar
+   ============================================================ */
+.btn-ingresar {
+  width: 100%;
+  padding: 12px var(--spacing-lg);
+  margin-top: var(--spacing-sm);
+}
+
+/* ============================================================
+   reCAPTCHA
+   ============================================================ */
+.recaptcha-container {
+  position: absolute;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+}
+
+/* ============================================================
+   Responsive < 1024px: stack vertical
+   ============================================================ */
+@media (max-width: 1023px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-branding {
+    width: 100%;
+    min-height: 240px;
+    padding: var(--spacing-lg);
+  }
+
+  .branding-title {
+    font-size: 28px;
+  }
+
+  .branding-waves {
+    height: 120px;
+  }
+
+  .login-form-panel {
+    width: 100%;
+    flex: 1;
+    padding: var(--spacing-lg);
+  }
+
+  .recaptcha-container {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin-top: var(--spacing-lg);
+    display: flex;
+    justify-content: center;
+  }
+}

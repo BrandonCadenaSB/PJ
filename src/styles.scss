@@ -1,0 +1,268 @@
+/**
+ * Estilos globales — Portal Empresas Seguros Bolívar
+ *
+ * Define tokens de diseño institucional (colores, espaciado, tipografía),
+ * clases utilitarias reutilizables y estilos base de la aplicación.
+ *
+ * Los componentes PrimeNG se tematizan vía providePrimeNG en app.config.ts
+ * usando el preset Aura con colores institucionales.
+ */
+
+/* ============================================================
+   PrimeIcons
+   ============================================================ */
+@import 'primeicons/primeicons.css';
+
+/* ============================================================
+   1. Tokens de diseño — Variables CSS globales
+   Valida: Requerimientos 11.1, 11.2
+   ============================================================ */
+:root {
+  /* --- Colores institucionales --- */
+  --color-primary: #1b7d3a;
+  --color-primary-dark: #145a2b;
+  --color-accent: #f5c518;
+  --color-bg-page: #f5f5f5;
+  --color-bg-card: #ffffff;
+  --color-text-primary: #212121;
+  --color-text-secondary: #616161;
+  --color-border: #e0e0e0;
+  --color-border-table: #c8e6c9;
+
+  /* --- Colores semánticos --- */
+  --color-success: #2e7d32;
+  --color-success-bg: #e8f5e9;
+  --color-error: #c62828;
+  --color-error-bg: #ffebee;
+
+  /* --- Espaciado --- */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* --- Tipografía base --- */
+  --font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ============================================================
+   2. Reset y estilos base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+}
+
+/* ============================================================
+   3. Clases utilitarias de tipografía
+   Valida: Requerimiento 11.3
+   ============================================================ */
+.text-h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+.text-h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.text-body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.text-label {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+/* ============================================================
+   4. Clases reutilizables de botones
+   Valida: Requerimiento 11.5
+   ============================================================ */
+
+/** Botón primario: fondo amarillo institucional, texto verde. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: var(--color-primary);
+  background-color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+
+  &:hover {
+    background-color: #ddb115;
+    border-color: #ddb115;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    background-color: #c49e12;
+  }
+
+  &:disabled,
+  &[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+/** Botón secundario: outline amarillo, fondo blanco, texto verde. */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: var(--color-primary);
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-accent);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+
+  &:hover {
+    background-color: #fffde7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    background-color: #fff9c4;
+  }
+
+  &:disabled,
+  &[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+/** Botón link: texto verde subrayado, sin fondo ni borde. */
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 14px;
+  font-weight: 400;
+  font-family: var(--font-family);
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-primary-dark);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+/* ============================================================
+   5. Overrides globales de PrimeNG con tokens institucionales
+   Valida: Requerimiento 11.4
+   ============================================================ */
+
+/** Asegurar que las tablas PrimeNG usen el borde institucional. */
+.p-datatable .p-datatable-thead > tr > th {
+  border-color: var(--color-border-table);
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  border-color: var(--color-border-table);
+}
+
+/** Tabs activos con borde inferior amarillo institucional. */
+.p-tablist-active-bar {
+  background-color: var(--color-accent) !important;
+}
+
+/** Links dentro de tablas con color verde institucional. */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+}
+
+/* ============================================================
+   6. Utilidad de accesibilidad — Screen reader only
+   Valida: Requerimiento 13.2
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

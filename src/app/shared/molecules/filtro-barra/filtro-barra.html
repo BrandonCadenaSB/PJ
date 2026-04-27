@@ -1,0 +1,47 @@
+<div class="filtro-barra" [formGroup]="form" role="search" aria-label="Filtros de búsqueda">
+  <div class="filtro-barra__campo">
+    <label for="filtro-texto" class="text-label">Búsqueda</label>
+    <input
+      pInputText
+      id="filtro-texto"
+      formControlName="texto"
+      placeholder="Buscar..."
+      class="filtro-barra__input"
+    />
+  </div>
+
+  <div class="filtro-barra__campo">
+    <label for="filtro-categoria" class="text-label">Categoría</label>
+    <p-select
+      inputId="filtro-categoria"
+      formControlName="categoria"
+      [options]="categorias()"
+      placeholder="Seleccionar"
+      class="filtro-barra__select"
+    />
+  </div>
+
+  <div class="filtro-barra__campo">
+    <label for="filtro-fecha" class="text-label">Fecha</label>
+    <p-datepicker
+      inputId="filtro-fecha"
+      formControlName="fecha"
+      dateFormat="dd/mm/yy"
+      placeholder="dd/mm/aaaa"
+      [showIcon]="true"
+      class="filtro-barra__calendar"
+    />
+  </div>
+
+  <div class="filtro-barra__acciones">
+    <app-boton-primario label="Buscar" (clicked)="onBuscar()" />
+    <button
+      type="button"
+      class="btn-link"
+      (click)="onLimpiar()"
+      aria-label="Limpiar todos los filtros"
+    >
+      Limpiar filtros
+    </button>
+  </div>
+</div>

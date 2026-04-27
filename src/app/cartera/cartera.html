@@ -1,0 +1,69 @@
+<section class="cartera" aria-label="Módulo de cartera">
+  <!-- Encabezado: título + indicadores -->
+  <header class="cartera__header">
+    <h1 class="text-h1 cartera__title">Cartera</h1>
+
+    <div class="cartera__indicators">
+      <span class="cartera__indicator">
+        <i class="pi pi-check-circle cartera__indicator-icon cartera__indicator-icon--check" aria-hidden="true"></i>
+        <span class="cartera__indicator-label">Total pólizas:</span>
+        <strong class="cartera__indicator-value">{{ totalPolizas() }}</strong>
+      </span>
+
+      <span class="cartera__indicator">
+        <i class="pi pi-dollar cartera__indicator-icon cartera__indicator-icon--peso" aria-hidden="true"></i>
+        <span class="cartera__indicator-label">Valor total:</span>
+        <strong class="cartera__indicator-value">{{ valorTotal() | currencyCop }}</strong>
+      </span>
+    </div>
+  </header>
+
+  <!-- Barra de filtros -->
+  <div class="cartera__filters">
+    <app-filtro-barra
+      [categorias]="categorias()"
+      (buscar)="onBuscar($event)"
+      (limpiar)="onLimpiar()"
+    />
+  </div>
+
+  <!-- Tabs: Mis pólizas / Mis finanseguros -->
+  <div class="cartera__tabs">
+    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" lazy aria-label="Pestañas de cartera">
+      <p-tablist>
+        <p-tab value="polizas">Mis pólizas</p-tab>
+        <p-tab value="finanseguros">Mis finanseguros</p-tab>
+      </p-tablist>
+      <p-tabpanels>
+        <p-tabpanel value="polizas">
+          <!-- Tabla de pólizas con selección -->
+          <div class="cartera__tab-content" data-testid="tab-polizas">
+            <app-cartera-table
+              [polizas]="polizas()"
+              [selectedPolizas]="selectedPolizas()"
+              (selectedPolizasChange)="selectedPolizas.set($event)"
+            />
+          </div>
+        </p-tabpanel>
+        <p-tabpanel value="finanseguros">
+          <!-- Tabla de finanseguros con datos enmascarados -->
+          <div class="cartera__tab-content" data-testid="tab-finanseguros">
+            <app-finanseguros-table
+              [finanseguros]="finanseguros()"
+            />
+          </div>
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </div>
+
+  <!-- Botón Pagar: visible solo cuando hay pólizas seleccionadas -->
+  @if (showPayButton()) {
+    <div class="cartera__pay-bar" data-testid="pay-bar">
+      <app-boton-primario
+        [label]="'Pagar ' + totalPagarFormatted()"
+        (clicked)="onPagar()"
+      />
+    </div>
+  }
+</section>

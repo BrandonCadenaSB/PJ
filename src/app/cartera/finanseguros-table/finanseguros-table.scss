@@ -1,0 +1,30 @@
+/**
+ * Estilos del sub-componente FinansegurosTable.
+ *
+ * Tabla de finanseguros con datos enmascarados.
+ * Usa variables CSS institucionales definidas en styles.scss.
+ *
+ * Validates: Requirements 7.5, 7.6, 12.1, 12.2
+ */
+
+:host {
+  display: block;
+}
+
+.finanseguros-table {
+  &__vacio {
+    text-align: center;
+    padding: var(--spacing-lg);
+    color: var(--color-text-secondary);
+    font-style: italic;
+  }
+}
+
+/* ============================================================
+   Responsive < 1024px: scroll horizontal
+   ============================================================ */
+@media (max-width: 1023px) {
+  :host {
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,76 @@
+<!-- Sidebar: menú lateral colapsable con navegación jerárquica -->
+<!-- Validates: Requirements 5.3, 5.4, 5.6, 13.1, 13.3, 14.4 -->
+
+<aside class="sidebar" [class.sidebar--collapsed]="collapsed()" role="navigation" aria-label="Menú principal">
+  <!-- Botón toggle para colapsar/expandir -->
+  <button
+    class="sidebar__toggle"
+    type="button"
+    [attr.aria-label]="toggleLabel()"
+    [attr.aria-expanded]="!collapsed()"
+    (click)="toggleCollapsed()"
+  >
+    <i class="pi" [class.pi-angle-left]="!collapsed()" [class.pi-angle-right]="collapsed()"></i>
+  </button>
+
+  <!-- Menú de navegación -->
+  <nav class="sidebar__nav">
+    <ul class="sidebar__menu">
+      @for (item of menuItems(); track item.label) {
+        @if (item.children && item.children.length > 0) {
+          <!-- Sección colapsable con hijos -->
+          <li class="sidebar__section">
+            <button
+              class="sidebar__section-header"
+              type="button"
+              [attr.aria-expanded]="item.expanded"
+              [attr.aria-controls]="'submenu-' + item.label"
+              (click)="toggleSection(item)"
+            >
+              <span class="sidebar__section-label">{{ item.label }}</span>
+              <i
+                class="pi sidebar__section-chevron"
+                [class.pi-chevron-down]="item.expanded"
+                [class.pi-chevron-right]="!item.expanded"
+                aria-hidden="true"
+              ></i>
+            </button>
+
+            @if (item.expanded) {
+              <ul class="sidebar__submenu" [id]="'submenu-' + item.label" role="group" [attr.aria-label]="item.label">
+                @for (child of item.children; track child.label) {
+                  <li class="sidebar__item">
+                    <a
+                      class="sidebar__link"
+                      [routerLink]="child.route"
+                      routerLinkActive="sidebar__link--active"
+                    >
+                      @if (child.icon) {
+                        <i [class]="child.icon" aria-hidden="true"></i>
+                      }
+                      <span class="sidebar__link-text">{{ child.label }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </li>
+        } @else {
+          <!-- Item de nivel superior sin hijos -->
+          <li class="sidebar__item">
+            <a
+              class="sidebar__link"
+              [routerLink]="item.route"
+              routerLinkActive="sidebar__link--active"
+            >
+              @if (item.icon) {
+                <i [class]="item.icon" aria-hidden="true"></i>
+              }
+              <span class="sidebar__link-text">{{ item.label }}</span>
+            </a>
+          </li>
+        }
+      }
+    </ul>
+  </nav>
+</aside>

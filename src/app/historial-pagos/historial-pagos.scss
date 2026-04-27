@@ -1,0 +1,106 @@
+/**
+ * Estilos del componente HistorialPagos.
+ *
+ * Estructura: breadcrumb → header → búsqueda → tabla.
+ * Responsive < 1024px: scroll horizontal en tabla.
+ *
+ * Valida: Requerimientos 9.1–9.8, 13.1
+ */
+
+.historial-pagos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg, 24px);
+
+  &__breadcrumb {
+    margin-bottom: var(--spacing-sm, 8px);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 8px);
+  }
+
+  &__header-icon {
+    font-size: 1.5rem;
+    color: var(--color-primary, #1b7d3a);
+  }
+
+  &__titulo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #212121);
+    margin: 0;
+  }
+
+  &__busqueda {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs, 4px);
+    max-width: 480px;
+  }
+
+  &__busqueda-campo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 8px);
+  }
+
+  &__input {
+    flex: 1;
+  }
+
+  &__btn-buscar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs, 4px);
+    white-space: nowrap;
+  }
+
+  &__tabla {
+    overflow-x: auto;
+  }
+
+  &__btn-descarga {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xs, 4px);
+    font-size: 1.125rem;
+    color: var(--color-primary, #1b7d3a);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+
+    &:hover {
+      color: var(--color-primary-dark, #145a2b);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary, #1b7d3a);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  &__vacio {
+    text-align: center;
+    color: var(--color-text-secondary, #757575);
+    padding: var(--spacing-xl, 32px) 0;
+  }
+}
+
+/* Responsive: scroll horizontal en tabla bajo 1024px */
+@media (max-width: 1023px) {
+  .historial-pagos {
+    &__busqueda {
+      max-width: 100%;
+    }
+
+    &__tabla {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}

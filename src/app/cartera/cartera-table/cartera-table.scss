@@ -1,0 +1,199 @@
+/**
+ * Estilos del sub-componente CarteraTable.
+ *
+ * Tabla de pólizas con selección por checkbox, enlaces verdes,
+ * badges de estado con colores institucionales, y scroll horizontal
+ * responsive bajo 1024px.
+ *
+ * Validates: Requirements 8.1, 8.2, 8.3, 8.6, 8.7, 8.8
+ */
+
+:host {
+  display: block;
+}
+
+.cartera-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+
+  /* ============================================================
+     Toolbar: dropdown selección masiva + enlace descargar
+     ============================================================ */
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  &__select-all {
+    min-width: 260px;
+  }
+
+  &__descargar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  /* ============================================================
+     Checkbox columns
+     ============================================================ */
+  &__th-checkbox,
+  &__td-checkbox {
+    width: 48px;
+    text-align: center;
+  }
+
+  /* ============================================================
+     Número de póliza como enlace verde
+     Validates: Requirement 8.1
+     ============================================================ */
+  &__poliza-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  /* ============================================================
+     Fila seleccionada
+     ============================================================ */
+  &__row--selected {
+    background-color: var(--color-success-bg, #e8f5e9);
+  }
+
+  /* ============================================================
+     Badge de estado tipo lozenge
+     Validates: Requirement 8.1
+     ============================================================ */
+  &__estado {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+
+    &--vigente {
+      background-color: var(--color-success-bg, #e8f5e9);
+      color: var(--color-success, #1b7d3a);
+    }
+
+    &--vencida {
+      background-color: #fff3e0;
+      color: #e65100;
+    }
+
+    &--cancelada {
+      background-color: var(--color-error-bg, #ffebee);
+      color: var(--color-error, #c62828);
+    }
+  }
+
+  /* ============================================================
+     Mensaje vacío
+     ============================================================ */
+  &__vacio {
+    text-align: center;
+    padding: var(--spacing-lg);
+    color: var(--color-text-secondary);
+    font-style: italic;
+  }
+}
+
+/* ============================================================
+   Screen reader only utility
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   PrimeNG table overrides
+   ============================================================ */
+:host ::ng-deep {
+  .p-datatable {
+    border: 1px solid var(--color-border-table, #c8e6c9);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .p-datatable-thead > tr > th {
+    background-color: #f9fbe7;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 13px;
+    border-bottom: 2px solid var(--color-border-table, #c8e6c9);
+  }
+
+  .p-datatable-tbody > tr > td {
+    font-size: 14px;
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-border, #e0e0e0);
+  }
+
+  .p-sortable-column-icon {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+}
+
+/* ============================================================
+   Responsive < 1024px: scroll horizontal
+   Validates: Requirement 8.8
+   ============================================================ */
+@media (max-width: 1023px) {
+  .cartera-table {
+    &__toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__select-all {
+      min-width: 100%;
+    }
+  }
+
+  :host ::ng-deep {
+    .p-datatable-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}

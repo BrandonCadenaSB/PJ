@@ -1,0 +1,12 @@
+<article class="card-acceso" [attr.aria-label]="'Acceso rápido a ' + titulo()">
+  <div class="card-acceso__icon-wrapper">
+    <i [class]="icono()" class="card-acceso__icon" aria-hidden="true"></i>
+  </div>
+  <h3 class="card-acceso__titulo">{{ titulo() }}</h3>
+  <p class="card-acceso__descripcion">{{ descripcion() }}</p>
+  <app-boton-secundario
+    label="Ver más"
+    [ariaLabel]="'Ver más sobre ' + titulo()"
+    (clicked)="onNavegar()"
+  />
+</article>

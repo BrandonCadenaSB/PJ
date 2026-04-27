@@ -1,0 +1,220 @@
+/**
+ * Estilos del componente Sidebar.
+ *
+ * Ancho 240px, colapsable, secciones jerárquicas con menú.
+ * Item activo: fondo verde claro + borde izquierdo verde institucional.
+ * Responsive: colapsa automáticamente < 1024px con botón toggle.
+ *
+ * Validates: Requirements 5.3, 5.4, 5.6, 13.1, 13.3
+ */
+
+:host {
+  display: block;
+}
+
+.sidebar {
+  position: relative;
+  width: 240px;
+  min-height: 100%;
+  background-color: var(--color-bg-card);
+  border-right: 1px solid var(--color-border);
+  transition: width 0.25s ease;
+  overflow: hidden;
+
+  &--collapsed {
+    width: 0;
+
+    .sidebar__nav,
+    .sidebar__section-header,
+    .sidebar__link {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+/* ============================================================
+   Botón toggle
+   ============================================================ */
+.sidebar__toggle {
+  position: absolute;
+  top: var(--spacing-md);
+  right: calc(-1 * var(--spacing-lg) - 4px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-bg-page);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   Navegación
+   ============================================================ */
+.sidebar__nav {
+  padding: var(--spacing-lg) 0;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar__menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Secciones colapsables
+   ============================================================ */
+.sidebar__section {
+  margin-bottom: var(--spacing-xs);
+}
+
+.sidebar__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.sidebar__section-label {
+  flex: 1;
+  text-align: left;
+}
+
+.sidebar__section-chevron {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+/* ============================================================
+   Submenú
+   ============================================================ */
+.sidebar__submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Items y links
+   ============================================================ */
+.sidebar__item {
+  margin: 0;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  padding-left: var(--spacing-xl);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+    color: var(--color-text-secondary);
+    transition: color 0.15s ease;
+  }
+
+  &:hover {
+    background-color: var(--color-bg-page);
+    color: var(--color-primary);
+
+    i {
+      color: var(--color-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  /* Item activo: fondo verde claro + borde izquierdo verde institucional */
+  &--active {
+    background-color: var(--color-success-bg);
+    border-left-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
+
+    i {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.sidebar__link-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Items de nivel superior (sin hijos) tienen padding izquierdo normal */
+.sidebar__menu > .sidebar__item > .sidebar__link {
+  padding-left: var(--spacing-lg);
+}
+
+/* ============================================================
+   Responsive: < 1024px
+   ============================================================ */
+@media (max-width: 1023px) {
+  .sidebar {
+    position: absolute;
+    z-index: 100;
+    height: 100%;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+
+    &--collapsed {
+      box-shadow: none;
+    }
+  }
+
+  .sidebar__toggle {
+    right: -32px;
+  }
+}

@@ -1,0 +1,55 @@
+<p-table
+  [value]="finanseguros()"
+  [tableStyle]="{ 'min-width': '60rem' }"
+  class="finanseguros-table"
+  data-testid="finanseguros-table"
+  aria-label="Tabla de finanseguros"
+>
+  <ng-template #header>
+    <tr>
+      <th pSortableColumn="numeroCredito">
+        Número de crédito
+        <p-sortIcon field="numeroCredito" />
+      </th>
+      <th pSortableColumn="ramo">
+        Ramo
+        <p-sortIcon field="ramo" />
+      </th>
+      <th pSortableColumn="fechaVencimiento">
+        Fecha de vencimiento
+        <p-sortIcon field="fechaVencimiento" />
+      </th>
+      <th pSortableColumn="valor">
+        Valor
+        <p-sortIcon field="valor" />
+      </th>
+      <th pSortableColumn="estado">
+        Estado
+        <p-sortIcon field="estado" />
+      </th>
+      <th pSortableColumn="cuentaReceptora">
+        Cuenta receptora
+        <p-sortIcon field="cuentaReceptora" />
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-item>
+    <tr>
+      <td>{{ item.numeroCredito | maskData }}</td>
+      <td>{{ item.ramo }}</td>
+      <td>{{ item.fechaVencimiento }}</td>
+      <td>{{ item.valor | currencyCop }}</td>
+      <td>
+        <app-badge-estado [estado]="item.estado === 'vigente' ? 'aprobado' : 'rechazado'" />
+      </td>
+      <td>{{ item.cuentaReceptora | maskData }}</td>
+    </tr>
+  </ng-template>
+  <ng-template #emptymessage>
+    <tr>
+      <td colspan="6" class="finanseguros-table__vacio">
+        No se encontraron finanseguros.
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

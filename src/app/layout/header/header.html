@@ -1,0 +1,25 @@
+<header class="header" role="banner">
+  <div class="header__logo">
+    <img
+      src="assets/logo-seguros-bolivar.svg"
+      alt="Logo Seguros Bolívar"
+      class="header__logo-img"
+    />
+  </div>
+
+  <div class="header__profile">
+    @if (user(); as currentUser) {
+      <p-avatar
+        [image]="currentUser.avatarUrl ?? ''"
+        [label]="currentUser.avatarUrl ? '' : currentUser.nombre.charAt(0)"
+        shape="circle"
+        size="normal"
+        class="header__avatar"
+      />
+      <div class="header__user-info">
+        <span class="header__user-name">{{ currentUser.nombre }}</span>
+        <a class="header__profile-link" href="javascript:void(0)" role="button" tabindex="0">Perfil</a>
+      </div>
+    }
+  </div>
+</header>

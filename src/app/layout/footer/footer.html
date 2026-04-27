@@ -1,0 +1,18 @@
+<footer class="footer" role="contentinfo">
+  <nav class="footer__nav" aria-label="Enlaces institucionales">
+    <ul class="footer__list">
+      @for (link of links; track link.href) {
+        <li class="footer__item">
+          <a
+            class="footer__link"
+            [href]="link.href"
+            [attr.aria-label]="link.label"
+          >
+            <i [class]="link.icon" aria-hidden="true"></i>
+            <span>{{ link.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</footer>

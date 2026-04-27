@@ -1,0 +1,11 @@
+/**
+ * Estilos del átomo BotonPrimario.
+ *
+ * El estilo principal (.btn-primary) se hereda de los estilos globales
+ * en styles.scss. Este archivo solo contiene ajustes de scope del host.
+ *
+ * Validates: Requirement 11.5
+ */
+:host {
+  display: inline-block;
+}

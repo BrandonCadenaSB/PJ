@@ -1,0 +1,145 @@
+/**
+ * Estilos del componente Dashboard.
+ *
+ * Layout principal con encabezado de empresa, tarjetas de acceso rápido
+ * en disposición horizontal y carrusel promocional "Impulsa tu gestión".
+ * Responsive < 1024px: cards en columna única.
+ *
+ * Validates: Requirements 6.1, 6.2, 6.4, 6.5, 6.6, 13.1
+ */
+:host {
+  display: block;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg, 24px);
+}
+
+/* --- Encabezado empresa / NIT --- */
+
+.dashboard__header {
+  margin-bottom: var(--spacing-sm, 8px);
+}
+
+.dashboard__empresa {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #212121);
+  margin: 0 0 var(--spacing-xs, 4px);
+}
+
+.dashboard__nit {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, #757575);
+  margin: 0;
+}
+
+/* --- Tarjetas de acceso rápido --- */
+
+.dashboard__quick-access {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg, 24px);
+}
+
+/* --- Sección carrusel promocional --- */
+
+.dashboard__promo {
+  margin-top: var(--spacing-md, 16px);
+}
+
+.dashboard__promo-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #212121);
+  margin: 0 0 var(--spacing-md, 16px);
+}
+
+/* --- Tarjeta promocional individual --- */
+
+.promo-card {
+  background-color: var(--color-bg-card, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin: 0 var(--spacing-sm, 8px);
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.promo-card__image-wrapper {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  background-color: var(--color-bg-page, #f5f5f5);
+}
+
+.promo-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promo-card__content {
+  padding: var(--spacing-md, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs, 4px);
+}
+
+.promo-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #212121);
+  margin: 0;
+}
+
+.promo-card__description {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, #757575);
+  margin: 0 0 var(--spacing-sm, 8px);
+  line-height: 1.4;
+}
+
+.promo-card__link {
+  align-self: flex-start;
+}
+
+/* --- Flechas circulares del carrusel --- */
+
+:host ::ng-deep {
+  .p-carousel-prev-button,
+  .p-carousel-next-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-bg-card, #ffffff);
+    border: 1px solid var(--color-border, #e0e0e0);
+    color: var(--color-primary, #1b7d3a);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-bg-page, #f5f5f5);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary, #1b7d3a);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* --- Responsive < 1024px: cards en columna única --- */
+
+@media (max-width: 1023px) {
+  .dashboard__quick-access {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,16 @@
+<div class="layout">
+  <app-header />
+
+  <div class="layout__body">
+    <app-sidebar
+      [collapsed]="sidebarCollapsed()"
+      (collapsedChange)="onSidebarCollapsedChange($event)"
+    />
+
+    <main class="layout__content" aria-label="Contenido principal">
+      <router-outlet />
+    </main>
+  </div>
+
+  <app-footer />
+</div>
